@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-labelledby="title desc">
+  <title id="title">Cricket Vision Logo</title>
+  <desc id="desc">Shield with cricket ball and bat representing Cricket Vision.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0f3f8c" />
+      <stop offset="100%" stop-color="#0b1f4f" />
+    </linearGradient>
+    <linearGradient id="shield" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#5da8e6" />
+      <stop offset="100%" stop-color="#2f6eb7" />
+    </linearGradient>
+  </defs>
+
+  <rect width="512" height="512" rx="96" fill="url(#bg)" />
+
+  <path d="M256 70c72 0 133 24 176 58v117c0 102-76 177-176 197-100-20-176-95-176-197V128c43-34 104-58 176-58z" fill="url(#shield)" stroke="#ffffff" stroke-width="10" />
+
+  <g transform="translate(245 252) rotate(-34)">
+    <rect x="-24" y="-12" width="220" height="24" rx="10" fill="#f3eee1" stroke="#2f2f2f" stroke-width="6" />
+    <rect x="-36" y="-18" width="34" height="36" rx="9" fill="#f3eee1" stroke="#2f2f2f" stroke-width="6" />
+  </g>
+
+  <circle cx="356" cy="276" r="34" fill="#ff5330" stroke="#151515" stroke-width="7" />
+
+  <path d="M126 374h260c8 0 14 6 14 14v58c0 8-6 14-14 14H126c-8 0-14-6-14-14v-58c0-8 6-14 14-14z" fill="#0b0b0b" stroke="#ffffff" stroke-width="6" />
+  <text x="256" y="428" text-anchor="middle" font-family="Impact, Haettenschweiler, 'Arial Narrow Bold', sans-serif" font-size="64" fill="#77bdf5" letter-spacing="2">CV</text>
+</svg>

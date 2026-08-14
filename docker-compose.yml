@@ -1,0 +1,47 @@
+services:
+  db:
+    image: postgres:16
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: cricket_vision
+    ports:
+      - "5432:5432"
+    volumes:
+      - cv_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d cricket_vision"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  app:
+    build: .
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      PORT: 4000
+      NODE_ENV: production
+      CORS_ORIGIN: http://localhost:4000
+      DATABASE_URL: postgres://postgres:postgres@db:5432/cricket_vision
+      JWT_SECRET: change-me-to-a-long-random-secret
+    ports:
+      - "4000:4000"
+
+  # Optional one-off seeding job (WARNING: it DROPS tables and re-creates them)
+  seed:
+    build: .
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      DATABASE_URL: postgres://postgres:postgres@db:5432/cricket_vision
+      JWT_SECRET: change-me-to-a-long-random-secret
+      CORS_ORIGIN: http://localhost:4000
+      PORT: 4000
+      NODE_ENV: production
+    command: ["node", "backend/dist/seed/seed.js"]
+
+volumes:
+  cv_pgdata:

@@ -1,0 +1,21 @@
+databases:
+  - name: cricket-vision-db
+    plan: free
+    databaseName: cricket_vision
+    user: cricket_vision
+
+services:
+  - type: web
+    name: cricket-vision
+    env: node
+    plan: free
+    buildCommand: npm install && npm --prefix backend install && npm run build:full
+    startCommand: npm --prefix backend run start:prod
+    healthCheckPath: /api/health
+    envVars:
+      - key: DATABASE_URL
+        fromDatabase:
+          name: cricket-vision-db
+          property: connectionString
+      - key: JWT_SECRET
+        sync: false
