@@ -2,7 +2,6 @@ services:
   - type: web
     name: cricket-vision
     runtime: node
-    region: singapore
     plan: free
     buildCommand: npm install && npm --prefix backend install && npm run build:full
     startCommand: npm --prefix backend run seed:bootstrap && npm --prefix backend run start:prod

@@ -107,7 +107,7 @@ App: `http://localhost:4000`
 
 ### Render with Neon
 
-1. Create a new Neon project in Singapore and copy its pooled connection string. A new project gives you the clean demo dataset.
+1. Create a new Neon project and copy its pooled connection string. A new project gives you the clean demo dataset.
 2. In Render, choose **New > Blueprint** and connect this GitHub repository on `main`.
 3. Provide `DATABASE_URL` (the Neon connection string), a random `JWT_SECRET` of at least 16 characters, and your chosen `ADMIN_PASSWORD`.
 4. Deploy the Blueprint. The app safely adds demo data when it finds an empty players table; it does not drop existing tables.
