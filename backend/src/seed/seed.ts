@@ -117,7 +117,8 @@ async function seedUsersAndScouts() {
   const adminHash = await bcrypt.hash(adminPassword, 10);
   await pool.query(
     `INSERT INTO users (id, username, password_hash, role)
-     VALUES ($1,$2,$3,'admin')`,
+     VALUES ($1,$2,$3,'admin')
+     ON CONFLICT (username) DO UPDATE SET password_hash = EXCLUDED.password_hash`,
     ['user-admin', 'admin', adminHash]
   );
 

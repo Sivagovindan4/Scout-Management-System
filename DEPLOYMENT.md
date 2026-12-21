@@ -9,7 +9,7 @@ This is a single Node service: Vite builds the frontend into `backend/public`, a
 3. In Render, choose **New > Blueprint** and connect the GitHub repository. Render reads the root `render.yaml` and creates the web service.
 4. When prompted, provide `DATABASE_URL` (the Neon pooled connection string), `JWT_SECRET` (a long random value, at least 16 characters), and a private `ADMIN_PASSWORD` for the seeded admin account.
 5. Deploy the Blueprint. Its initial deploy hook seeds the Neon database once.
-6. Open the service URL. The admin username is `admin`; use the password you provided. Seeded scout accounts use their email and `scout123`.
+6. Open the service URL. The admin username is `admin`; use the password you provided. The app syncs the admin password from `ADMIN_PASSWORD` at startup, so changing that Render environment variable and redeploying resets the admin login. Seeded scout accounts use their email and `scout123`.
 
 The seed command drops and recreates tables. The Blueprint runs it only after the first deploy; do not run it manually against a database with data you need to keep.
 

@@ -1,5 +1,6 @@
 import fs from 'node:fs/promises';
 import path from 'node:path';
+import bcrypt from 'bcryptjs';
 
 import { pool } from './pool.js';
 
@@ -18,6 +19,21 @@ async function ensurePlayersColumns() {
   // Keep default consistent with schema.sql
   await pool.query(
     `ALTER TABLE players ADD COLUMN IF NOT EXISTS custom_fields JSONB NOT NULL DEFAULT '{}'::jsonb`
+  );
+}
+
+async function syncAdminPassword() {
+  const adminPassword = process.env.ADMIN_PASSWORD;
+  if (!adminPassword) return;
+
+  const passwordHash = await bcrypt.hash(adminPassword, 10);
+  await pool.query(
+    `INSERT INTO users (id, username, password_hash, role)
+     VALUES ('user-admin', 'admin', $1, 'admin')
+     ON CONFLICT (username) DO UPDATE
+       SET password_hash = EXCLUDED.password_hash
+       WHERE users.role = 'admin'`,
+    [passwordHash]
   );
 }
 
@@ -92,4 +108,5 @@ export async function runMigrations() {
   await ensureBaseSchema();
   await ensurePlayersColumns();
   await ensureActivityLogConstraint();
+  await syncAdminPassword();
 }
