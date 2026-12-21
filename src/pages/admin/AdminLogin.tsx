@@ -67,7 +67,7 @@ export default function AdminLogin() {
             {loginMutation.isPending ? 'Signing in…' : 'Sign In as Admin'}
           </Button>
           <p className="text-center text-xs text-muted-foreground">
-            Default admin: username "admin", password "admin123"
+            Use the admin password configured for this deployment.
           </p>
         </form>
       </div>
