@@ -1,53 +1,23 @@
 # Deployment
 
-This repo is a single-service deploy in production:
-- `vite build` outputs to `backend/public`
-- Express serves the SPA + `/api/*`
+This is a single Node service: Vite builds the frontend into `backend/public`, and Express serves it alongside `/api/*`.
 
-## Required environment variables
+## Deploy with Render
 
-- `DATABASE_URL` (Postgres connection string)
-- `JWT_SECRET` (16+ chars)
+1. Push this repository to GitHub.
+2. In Render, choose **New > Blueprint** and connect the GitHub repository. Render reads the root `render.yaml` and creates a web service plus a PostgreSQL database.
+3. When prompted, provide `JWT_SECRET` (a long random value, at least 16 characters) and a private `ADMIN_PASSWORD` for the seeded admin account.
+4. Deploy the Blueprint. Its initial deploy hook seeds the new database once.
+5. Open the service URL. The admin username is `admin`; use the password you provided. Seeded scout accounts use their email and `scout123`.
 
-Optional:
-- `PORT` (defaults to `4000`)
-- `CORS_ORIGIN` (defaults to `http://localhost:8080`; not needed for same-origin production)
+The seed command drops and recreates tables. The Blueprint runs it only after the first deploy; do not run it manually against a database with data you need to keep.
 
-## Render (recommended)
+Render Free web services spin down while idle, and Free Postgres databases expire 30 days after creation. Upgrade the database before expiry if you need to retain deployed data.
 
-Notes:
-- Render “free” plans can change over time; if the free tier isn’t available, use the lowest paid plan.
-
-### 1) Create the services
-
-Use the blueprint:
-- Commit this repo to GitHub
-- In Render: **New** → **Blueprint** → select your repo
-
-That uses `render.yaml` to create:
-- a Postgres database
-- a Node web service
-
-### 2) Set `JWT_SECRET`
-
-In the Render web service → Environment:
-- set `JWT_SECRET` to a long random string
-
-### 3) Seed the DB (one time)
-
-WARNING: seeding DROPS and recreates tables.
-
-In the Render web service shell, run:
+## Local Docker
 
 ```bash
-npm --prefix backend run seed:prod
+docker compose up --build -d db app
 ```
 
-If the seed takes too long (it fetches public Wikipedia data), you can:
-- run it locally against the Render DB by temporarily setting `DATABASE_URL` to the Render connection string and running `npm --prefix backend run seed`
-
-### 4) Use the app
-
-- Open the Render URL.
-- Admin login: `admin` / `admin123`
-- Scout login: one of the seeded scout emails / `scout123`
+Open `http://localhost:4000`. The local seed account is `admin` / `admin123` unless `ADMIN_PASSWORD` is set before seeding.

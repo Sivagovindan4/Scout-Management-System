@@ -7,10 +7,11 @@ databases:
 services:
   - type: web
     name: cricket-vision
-    env: node
+    runtime: node
     plan: free
     buildCommand: npm install && npm --prefix backend install && npm run build:full
     startCommand: npm --prefix backend run start:prod
+    initialDeployHook: npm --prefix backend run seed:prod
     healthCheckPath: /api/health
     envVars:
       - key: DATABASE_URL
@@ -18,4 +19,6 @@ services:
           name: cricket-vision-db
           property: connectionString
       - key: JWT_SECRET
+        sync: false
+      - key: ADMIN_PASSWORD
         sync: false

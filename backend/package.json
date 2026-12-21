@@ -9,7 +9,9 @@
     "start": "node dist/index.js",
     "start:prod": "cross-env NODE_ENV=production node dist/index.js",
     "seed": "tsx src/seed/seed.ts",
-    "seed:prod": "node dist/seed/seed.js"
+    "seed:prod": "node dist/seed/seed.js",
+    "seed:players": "tsx src/seed/seed.ts --players-only",
+    "seed:players:prod": "node dist/seed/seed.js --players-only"
   },
   "dependencies": {
     "bcryptjs": "^2.4.3",

@@ -8,8 +8,8 @@ import { formatDistanceToNow } from 'date-fns';
 import { useActivityLogs, usePlayers, useRatings, useScouts } from '@/lib/api-queries';
 
 const COLORS = [
-  'hsl(210, 100%, 56%)', 'hsl(160, 84%, 39%)', 'hsl(38, 92%, 50%)',
-  'hsl(280, 67%, 60%)', 'hsl(0, 72%, 51%)', 'hsl(190, 80%, 50%)', 'hsl(320, 70%, 55%)',
+  'hsl(var(--chart-1))', 'hsl(var(--chart-2))', 'hsl(var(--chart-3))',
+  'hsl(var(--chart-4))', 'hsl(var(--chart-5))', 'hsl(205 80% 46%)', 'hsl(285 72% 48%)',
 ];
 
 export default function AdminDashboard() {
@@ -47,8 +47,9 @@ export default function AdminDashboard() {
     <AdminLayout>
       <div className="space-y-6 animate-slide-up">
         <div>
-          <h1 className="text-2xl font-bold">Command Center</h1>
-          <p className="text-muted-foreground">Elite Cricket Scouting Overview</p>
+          <p className="mb-1 text-xs font-semibold uppercase tracking-[0.2em] text-primary">CricketElite · Overview</p>
+          <h1 className="text-3xl font-bold tracking-tight">Command Center</h1>
+          <p className="mt-1 text-muted-foreground">Your scouting operation at a glance.</p>
         </div>
 
         {/* Stat Cards */}
@@ -70,7 +71,7 @@ export default function AdminDashboard() {
                     <Cell key={i} fill={COLORS[i % COLORS.length]} />
                   ))}
                 </Pie>
-                <Tooltip contentStyle={{ background: 'hsl(220, 22%, 10%)', border: '1px solid hsl(220, 18%, 18%)', borderRadius: '8px', color: 'hsl(210, 40%, 96%)' }} />
+                <Tooltip contentStyle={{ background: 'hsl(var(--popover))', border: '1px solid hsl(var(--border))', borderRadius: '12px', color: 'hsl(var(--foreground))', boxShadow: 'var(--shadow-card)' }} />
               </PieChart>
             </ResponsiveContainer>
             <div className="mt-2 flex flex-wrap gap-3">
@@ -88,12 +89,12 @@ export default function AdminDashboard() {
             <h3 className="mb-4 text-lg font-semibold">Scout Activity</h3>
             <ResponsiveContainer width="100%" height={280}>
               <BarChart data={scoutActivity}>
-                <CartesianGrid strokeDasharray="3 3" stroke="hsl(220, 18%, 18%)" />
-                <XAxis dataKey="name" tick={{ fill: 'hsl(215, 16%, 55%)', fontSize: 12 }} />
-                <YAxis tick={{ fill: 'hsl(215, 16%, 55%)', fontSize: 12 }} />
-                <Tooltip contentStyle={{ background: 'hsl(220, 22%, 10%)', border: '1px solid hsl(220, 18%, 18%)', borderRadius: '8px', color: 'hsl(210, 40%, 96%)' }} />
-                <Bar dataKey="players" fill="hsl(210, 100%, 56%)" radius={[4, 4, 0, 0]} name="Players Added" />
-                <Bar dataKey="ratings" fill="hsl(160, 84%, 39%)" radius={[4, 4, 0, 0]} name="Ratings" />
+                <CartesianGrid strokeDasharray="3 3" stroke="hsl(var(--border))" vertical={false} />
+                <XAxis dataKey="name" axisLine={false} tickLine={false} tick={{ fill: 'hsl(var(--muted-foreground))', fontSize: 12 }} />
+                <YAxis axisLine={false} tickLine={false} tick={{ fill: 'hsl(var(--muted-foreground))', fontSize: 12 }} />
+                <Tooltip contentStyle={{ background: 'hsl(var(--popover))', border: '1px solid hsl(var(--border))', borderRadius: '12px', color: 'hsl(var(--foreground))', boxShadow: 'var(--shadow-card)' }} />
+                <Bar dataKey="players" fill="hsl(var(--chart-1))" radius={[6, 6, 0, 0]} name="Players Added" />
+                <Bar dataKey="ratings" fill="hsl(var(--chart-2))" radius={[6, 6, 0, 0]} name="Ratings" />
               </BarChart>
             </ResponsiveContainer>
           </div>
@@ -159,8 +160,11 @@ function StatCard({ icon: Icon, label, value, variant }: {
 }) {
   return (
     <div className="stat-card">
-      <div className="flex items-center justify-between">
-        <Icon className={`h-5 w-5 ${variant === 'primary' ? 'text-primary' : variant === 'accent' ? 'text-accent' : 'text-warning'}`} />
+      <div className="mb-3 flex items-center justify-between">
+        <span className={`flex h-10 w-10 items-center justify-center rounded-xl ${variant === 'primary' ? 'bg-primary/10 text-primary' : variant === 'accent' ? 'bg-accent/15 text-accent' : 'bg-warning/15 text-warning'}`}>
+          <Icon className="h-5 w-5" />
+        </span>
+        <span className="h-2 w-2 rounded-full bg-success" />
       </div>
       <p className={variant === 'primary' ? 'stat-value' : variant === 'accent' ? 'stat-value-accent' : 'stat-value-warning'}>
         {value}

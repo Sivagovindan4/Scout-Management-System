@@ -113,7 +113,8 @@ async function seedUsersAndScouts() {
     );
   }
 
-  const adminHash = await bcrypt.hash('admin123', 10);
+  const adminPassword = process.env.ADMIN_PASSWORD || 'admin123';
+  const adminHash = await bcrypt.hash(adminPassword, 10);
   await pool.query(
     `INSERT INTO users (id, username, password_hash, role)
      VALUES ($1,$2,$3,'admin')`,
@@ -390,6 +391,25 @@ async function seedMatches() {
 }
 
 async function main() {
+  if (process.argv.includes('--players-only')) {
+    const existing = await pool.query('SELECT COUNT(*)::int AS count FROM players');
+    const count = Number((existing.rows[0] as { count: number }).count);
+    if (count > 0) {
+      console.log(`Skipped player seed: database already contains ${count} players.`);
+      await pool.end();
+      return;
+    }
+
+    const scout = await pool.query('SELECT id FROM scouts ORDER BY id LIMIT 1');
+    if (scout.rows.length === 0) {
+      throw new Error('Cannot seed players because the scouts table is empty.');
+    }
+
+    await seedPlayers();
+    await pool.end();
+    return;
+  }
+
   await runSchema();
   await seedTeams();
   await seedUsersAndScouts();

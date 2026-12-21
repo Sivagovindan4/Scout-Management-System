@@ -35,13 +35,15 @@ export function AdminLayout({ children }: { children: ReactNode }) {
     <div className="flex min-h-screen">
       {/* Sidebar */}
       <aside className="fixed left-0 top-0 z-40 flex h-screen w-64 flex-col border-r border-border bg-sidebar">
-        <div className="flex items-center gap-2 border-b border-border px-5 py-4">
-          <Zap className="h-6 w-6 text-primary" />
-          <span className="text-lg font-bold gradient-text">CricketElite</span>
+        <div className="flex items-center gap-3 border-b border-sidebar-border px-5 py-5">
+          <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-sidebar-primary text-sidebar-primary-foreground shadow-lg">
+            <Zap className="h-5 w-5" />
+          </span>
+          <span className="text-lg font-bold tracking-tight text-white">CricketElite</span>
         </div>
         <div className="px-4 py-3">
-          <div className="rounded-lg bg-sidebar-accent px-3 py-2">
-            <p className="text-xs text-muted-foreground">Logged in as Admin</p>
+          <div className="rounded-xl border border-sidebar-border bg-sidebar-accent px-3 py-3">
+            <p className="text-xs text-sidebar-foreground/70">Logged in as Admin</p>
             <p className="text-sm font-medium text-sidebar-foreground">{username || 'Admin'}</p>
           </div>
         </div>
@@ -52,10 +54,10 @@ export function AdminLayout({ children }: { children: ReactNode }) {
               <Link
                 key={item.path}
                 to={item.path}
-                className={`flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium transition-all ${
+                className={`flex items-center gap-3 rounded-xl px-3 py-3 text-sm font-medium transition-all ${
                   isActive
-                    ? 'bg-primary/10 text-primary'
-                    : 'text-sidebar-foreground hover:bg-sidebar-accent hover:text-sidebar-accent-foreground'
+                    ? 'bg-sidebar-primary text-sidebar-primary-foreground shadow-lg shadow-black/10'
+                    : 'text-sidebar-foreground hover:bg-sidebar-accent hover:text-white'
                 }`}
               >
                 <item.icon className="h-4 w-4" />
@@ -77,7 +79,7 @@ export function AdminLayout({ children }: { children: ReactNode }) {
       </aside>
 
       {/* Main content */}
-      <main className="ml-64 flex-1 p-6">
+      <main className="ml-64 min-h-screen flex-1 bg-background p-6 lg:p-8">
         {children}
       </main>
     </div>
