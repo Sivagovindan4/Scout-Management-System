@@ -1,4 +1,4 @@
-# Cricket Vision (Full-Stack)
+﻿# Cricket Vision (Full-Stack)
 
 Full-stack app:
 - Frontend: React + Vite + TypeScript + shadcn-ui
@@ -105,35 +105,15 @@ App: `http://localhost:4000`
 
 ## Deploy online (Render / Railway / Fly.io)
 
-I can’t push a live deployment without your hosting choice + credentials, but the repo is ready for these patterns:
+### Render with Neon
 
-### Render (Web Service + Render Postgres)
+1. Create a new Neon project and copy its pooled connection string. Use an empty project because the first-deploy seed recreates the tables.
+2. In Render, choose **New > Blueprint** and connect this GitHub repository on `main`.
+3. Provide `DATABASE_URL` (the Neon connection string), a random `JWT_SECRET` of at least 16 characters, and your chosen `ADMIN_PASSWORD`.
+4. Deploy the Blueprint. Its first-deploy hook seeds the database.
+5. Open the Render URL and sign in with username `admin` and your chosen admin password.
 
-1) Create a Postgres instance and copy its connection string into `DATABASE_URL`.
-2) Create a Web Service from this repo.
-3) Set environment variables:
-	 - `DATABASE_URL`
-	 - `JWT_SECRET` (16+ chars)
-	 - `CORS_ORIGIN` (set to your Render URL, e.g. `https://your-app.onrender.com`)
-	 - `PORT` (Render sets this automatically; keep it)
-4) Build command:
-
-```bash
-npm install && npm --prefix backend install && npm run build:full
-```
-
-5) Start command:
-
-```bash
-npm --prefix backend run start:prod
-```
-
-6) Run seed once (Render Shell or a one-off job):
-
-```bash
-npm --prefix backend run seed:prod
-```
-
+The seed drops and recreates the tables, so do not run it against a database containing data you need to keep. Neon's Free plan currently has no expiration date, but includes 100 CU-hours, 1 GB of Postgres storage, and 5 GB of outbound transfer per project each month. See [DEPLOYMENT.md](DEPLOYMENT.md) for details.
 ### Railway
 
 - Use the same env vars and commands as Render.
@@ -142,9 +122,10 @@ npm --prefix backend run seed:prod
 ### Fly.io (Dockerfile)
 
 - This repo includes a `Dockerfile` that builds the SPA into `backend/public` and runs the backend.
-- You’ll still need a managed Postgres and to set `DATABASE_URL` + `JWT_SECRET`.
+- Youâ€™ll still need a managed Postgres and to set `DATABASE_URL` + `JWT_SECRET`.
 
 ## Notes
 
 - `npm run lint` currently emits dev-only Fast Refresh warnings from some shadcn UI files; there are no lint errors.
 - `npm install` reports npm audit vulnerabilities in dependencies. You can run `npm audit` and decide whether to apply `npm audit fix` (it may upgrade transitive deps).
+

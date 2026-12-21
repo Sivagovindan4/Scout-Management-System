@@ -1,9 +1,3 @@
-databases:
-  - name: cricket-vision-db
-    plan: free
-    databaseName: cricket_vision
-    user: cricket_vision
-
 services:
   - type: web
     name: cricket-vision
@@ -15,9 +9,7 @@ services:
     healthCheckPath: /api/health
     envVars:
       - key: DATABASE_URL
-        fromDatabase:
-          name: cricket-vision-db
-          property: connectionString
+        sync: false
       - key: JWT_SECRET
         sync: false
       - key: ADMIN_PASSWORD
