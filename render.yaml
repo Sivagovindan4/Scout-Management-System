@@ -5,8 +5,8 @@ services:
     region: singapore
     plan: free
     buildCommand: npm install && npm --prefix backend install && npm run build:full
-    startCommand: npm --prefix backend run start:prod
-    initialDeployHook: npm --prefix backend run seed:prod
+    startCommand: npm --prefix backend run seed:bootstrap && npm --prefix backend run start:prod
+    initialDeployHook: npm --prefix backend run seed:bootstrap
     healthCheckPath: /api/health
     envVars:
       - key: DATABASE_URL

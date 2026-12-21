@@ -107,13 +107,13 @@ App: `http://localhost:4000`
 
 ### Render with Neon
 
-1. Create a new Neon project in Singapore and copy its pooled connection string. Use an empty project because the first-deploy seed recreates the tables.
+1. Create a new Neon project in Singapore and copy its pooled connection string. A new project gives you the clean demo dataset.
 2. In Render, choose **New > Blueprint** and connect this GitHub repository on `main`.
 3. Provide `DATABASE_URL` (the Neon connection string), a random `JWT_SECRET` of at least 16 characters, and your chosen `ADMIN_PASSWORD`.
-4. Deploy the Blueprint. Its first-deploy hook seeds the database.
+4. Deploy the Blueprint. The app safely adds demo data when it finds an empty players table; it does not drop existing tables.
 5. Open the Render URL and sign in with username `admin` and your chosen admin password.
 
-The seed drops and recreates the tables, so do not run it against a database containing data you need to keep. Neon's Free plan currently has no expiration date, but includes 100 CU-hours, 1 GB of Postgres storage, and 5 GB of outbound transfer per project each month. See [DEPLOYMENT.md](DEPLOYMENT.md) for details.
+The app's safe bootstrap skips seeding when players already exist. Neon's Free plan currently has no expiration date, but includes 100 CU-hours, 1 GB of Postgres storage, and 5 GB of outbound transfer per project each month. See [DEPLOYMENT.md](DEPLOYMENT.md) for details.
 ### Railway
 
 - Use the same env vars and commands as Render.

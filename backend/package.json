@@ -11,7 +11,8 @@
     "seed": "tsx src/seed/seed.ts",
     "seed:prod": "node dist/seed/seed.js",
     "seed:players": "tsx src/seed/seed.ts --players-only",
-    "seed:players:prod": "node dist/seed/seed.js --players-only"
+    "seed:players:prod": "node dist/seed/seed.js --players-only",
+    "seed:bootstrap": "node dist/seed/seed.js --bootstrap"
   },
   "dependencies": {
     "bcryptjs": "^2.4.3",

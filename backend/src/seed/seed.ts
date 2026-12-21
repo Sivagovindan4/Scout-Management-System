@@ -5,6 +5,7 @@ import { randomUUID } from 'node:crypto';
 import bcrypt from 'bcryptjs';
 
 import { pool } from '../db/pool.js';
+import { runMigrations } from '../db/migrate.js';
 import type { Player, Scout } from '../types.js';
 import { analyzePlayerRoles } from '../role-algorithms.js';
 import { withGeneratedStats } from './stats.js';
@@ -95,7 +96,8 @@ async function seedUsersAndScouts() {
   for (const s of scouts) {
     await pool.query(
       `INSERT INTO scouts (id, scout_id, name, email, franchise, region, total_players_added, total_ratings_submitted, accuracy_score, is_active, joined_at, last_active)
-       VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12)`,
+       VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12)
+       ON CONFLICT DO NOTHING`,
       [
         s.id,
         s.scoutId,
@@ -127,7 +129,9 @@ async function seedUsersAndScouts() {
     const hash = await bcrypt.hash('scout123', 10);
     await pool.query(
       `INSERT INTO users (id, username, password_hash, role, scout_id)
-       VALUES ($1,$2,$3,'scout',$4)`,
+       VALUES ($1,$2,$3,'scout',$4)
+       ON CONFLICT (username) DO UPDATE
+         SET password_hash = EXCLUDED.password_hash, role = EXCLUDED.role, scout_id = EXCLUDED.scout_id`,
       [`user-${s.id}`, username, hash, s.id]
     );
   }
@@ -148,7 +152,7 @@ async function seedTeams() {
   ];
 
   for (const t of teams) {
-    await pool.query('INSERT INTO teams (id, name, short_name) VALUES ($1,$2,$3)', [t.id, t.name, t.short]);
+    await pool.query('INSERT INTO teams (id, name, short_name) VALUES ($1,$2,$3) ON CONFLICT DO NOTHING', [t.id, t.name, t.short]);
   }
 }
 
@@ -421,7 +425,36 @@ async function main() {
   await pool.end();
 }
 
-main().catch(async (err) => {
+async function bootstrapIfEmpty() {
+  await runMigrations();
+  const result = await pool.query(`
+    SELECT
+      (SELECT COUNT(*)::int FROM players) AS players,
+      (SELECT COUNT(*)::int FROM scout_ratings) AS ratings,
+      (SELECT COUNT(*)::int FROM activity_logs) AS activity,
+      (SELECT COUNT(*)::int FROM matches) AS matches
+  `);
+  const counts = result.rows[0] as { players: number; ratings: number; activity: number; matches: number };
+
+  if (counts.players > 0) {
+    console.log(`Bootstrap skipped: database already contains ${counts.players} players.`);
+    await pool.end();
+    return;
+  }
+
+  console.log('No players found; adding the demo dataset without resetting existing tables.');
+  await seedTeams();
+  await seedUsersAndScouts();
+  await seedPlayers();
+  if (counts.ratings === 0 && counts.activity === 0) await seedRatingsAndActivity();
+  if (counts.matches === 0) await seedMatches();
+
+  await pool.end();
+}
+
+const run = process.argv.includes('--bootstrap') ? bootstrapIfEmpty : main;
+
+run().catch(async (err) => {
   console.error(err);
   await pool.end();
   process.exitCode = 1;
