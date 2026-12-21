@@ -4,7 +4,7 @@ This is a single Node service: Vite builds the frontend into `backend/public`, a
 
 ## Deploy with Neon and Render
 
-1. In Neon, create a new project for this app. Copy its **pooled connection string** from the Connect dialog. Keep this project empty; the first-deploy seed resets and populates its tables.
+1. In Neon, create a new project for this app in Singapore. Copy its **pooled connection string** from the Connect dialog. Keep this project empty; the first-deploy seed resets and populates its tables.
 2. Push this repository to GitHub.
 3. In Render, choose **New > Blueprint** and connect the GitHub repository. Render reads the root `render.yaml` and creates the web service.
 4. When prompted, provide `DATABASE_URL` (the Neon pooled connection string), `JWT_SECRET` (a long random value, at least 16 characters), and a private `ADMIN_PASSWORD` for the seeded admin account.

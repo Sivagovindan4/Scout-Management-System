@@ -107,7 +107,7 @@ App: `http://localhost:4000`
 
 ### Render with Neon
 
-1. Create a new Neon project and copy its pooled connection string. Use an empty project because the first-deploy seed recreates the tables.
+1. Create a new Neon project in Singapore and copy its pooled connection string. Use an empty project because the first-deploy seed recreates the tables.
 2. In Render, choose **New > Blueprint** and connect this GitHub repository on `main`.
 3. Provide `DATABASE_URL` (the Neon connection string), a random `JWT_SECRET` of at least 16 characters, and your chosen `ADMIN_PASSWORD`.
 4. Deploy the Blueprint. Its first-deploy hook seeds the database.
